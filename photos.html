@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4a0a18">
+<title>Capture Our Love | Jeg & Kenryu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --burgundy: #4a0a18;
+  --gold: #dfc69a;
+  --ivory: #fffaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #781d36, #290610);
+  color: var(--ivory);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 28px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  background: rgba(74,10,24,.85);
+}
+
+header {
+  text-align: center;
+}
+
+.monogram {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  color: var(--gold);
+}
+
+.date {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 20px 0 8px;
+}
+
+p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ornament {
+  color: var(--gold);
+  text-align: center;
+  font-size: 28px;
+  margin: 15px 0;
+}
+
+label {
+  display: block;
+  color: var(--gold);
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: var(--ivory);
+  color: var(--burgundy);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  background: rgba(255,255,255,.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.photo input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.camera {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.retake {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 7px;
+  background: rgba(0,0,0,.65);
+  font-size: 10px;
+  z-index: 2;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  background: var(--gold);
+  color: var(--burgundy);
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#status {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.progress {
+  height: 5px;
+  background: rgba(255,255,255,.15);
+  border-radius: 10px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width .3s;
+}
+
+footer {
+  text-align: center;
+  color: var(--gold);
+  margin-top: 25px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+}
+
+footer small {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+}
+
+a {
+  color: var(--gold);
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<header>
+  <div class="monogram">J & K</div>
+  <div class="date">01 • 10 • 2027</div>
+
+  <h1>Capture Our Love</h1>
+
+  <p>
+    Three photos. Beautiful memories.<br>
+    One unforgettable celebration.
+  </p>
+
+  <p>
+    Help us preserve the beautiful moments
+    of our wedding through your eyes.
+  </p>
+</header>
+
+<div class="ornament">❦</div>
+
+<label for="name">Your Name</label>
+<input id="name" type="text"
+       maxlength="80"
+       placeholder="Enter your full name"
+       autocomplete="name">
+
+<label for="event">Select Celebration</label>
+
+<select id="event">
+  <option value="Pre Wedding Baile">
+    Pre-Wedding Baile — January 9
+  </option>
+  <option value="Wedding Ceremony">
+    Wedding Ceremony — January 10
+  </option>
+  <option value="Wedding Reception" selected>
+    Wedding Reception — January 10
+  </option>
+</select>
+
+<label>Capture or Select Three Photos</label>
+
+<div class="photos">
+
+  <div class="photo">
+    <div class="placeholder">
+      <span class="camera">📷</span>
+      Photo 1
+    </div>
+    <img id="preview0" hidden alt="Photo 1 preview">
+    <div id="retake0" class="retake" hidden>
+      Change Photo
+    </div>
+    <input type="file" accept="image/*"
+           aria-label="Select photo 1"
+           onchange="selectPhoto(event,0)">
+  </div>
+
+  <div class="photo">
+    <div class="placeholder">
+      <span class="camera">📷</span>
+      Photo 2
+    </div>
+    <img id="preview1" hidden alt="Photo 2 preview">
+    <div id="retake1" class="retake" hidden>
+      Change Photo
+    </div>
+    <input type="file" accept="image/*"
+           aria-label="Select photo 2"
+           onchange="selectPhoto(event,1)">
+  </div>
+
+  <div class="photo">
+    <div class="placeholder">
+      <span class="camera">📷</span>
+      Photo 3
+    </div>
+    <img id="preview2" hidden alt="Photo 3 preview">
+    <div id="retake2" class="retake" hidden>
+      Change Photo
+    </div>
+    <input type="file" accept="image/*"
+           aria-label="Select photo 3"
+           onchange="selectPhoto(event,2)">
+  </div>
+
+</div>
+
+<button id="uploadBtn" onclick="uploadPhotos()">
+  Upload Our Memories
+</button>
+
+<div class="progress">
+  <div id="progressBar"></div>
+</div>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+<div class="ornament">❦</div>
+
+<footer>
+  Jeg Whistly & Kenryu Gacutan
+  <br>
+  <small>JANUARY 10, 2027</small>
+  <p>
+    <a href="./">Back to Wedding Website</a>
+  </p>
+</footer>
+
+</main>
+
+<script>
+
+const SCRIPT_URL =
+'https://script.google.com/macros/s/AKfycbwxEnWPncOFYiTdUQn2nIAQzsOMzyETK7TR-ddt4vCdTQLKsE2eyhTqaBfP1WEApvsGdQ/exec';
+
+const photos = [null, null, null];
+const processing = [false, false, false];
+
+const statusBox = document.getElementById('status');
+const uploadBtn = document.getElementById('uploadBtn');
+const progressBar = document.getElementById('progressBar');
+
+function updateButton() {
+  uploadBtn.disabled = processing.some(Boolean);
+}
+
+async function selectPhoto(event, index) {
+
+  const file = event.target.files[0];
+  if (!file) return;
+
+  photos[index] = null;
+  processing[index] = true;
+  updateButton();
+
+  document.getElementById('preview' + index).hidden = true;
+  document.getElementById('retake' + index).hidden = true;
+
+  statusBox.textContent = 'Preparing your photo...';
+
+  try {
+
+    const compressed = await compressPhoto(file);
+
+    photos[index] = compressed;
+
+    const preview = document.getElementById(
+      'preview' + index
+    );
+
+    preview.src = compressed;
+    preview.hidden = false;
+
+    document.getElementById(
+      'retake' + index
+    ).hidden = false;
+
+    const count = photos.filter(Boolean).length;
+
+    statusBox.textContent =
+      count + ' of 3 photos ready.';
+
+    progressBar.style.width =
+      (count / 3 * 100) + '%';
+
+  } catch (error) {
+
+    statusBox.textContent =
+      'Unable to open this photo. Please try taking another photo.';
+
+  } finally {
+
+    processing[index] = false;
+    event.target.value = '';
+    updateButton();
+
+  }
+}
+
+function compressPhoto(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = () => {
+
+      try {
+
+        const canvas = document.createElement('canvas');
+
+        const maxSize = 1600;
+        const scale = Math.min(
+          1,
+          maxSize / Math.max(img.width, img.height)
+        );
+
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        let quality = 0.85;
+        let result = canvas.toDataURL('image/jpeg', quality);
+
+        while (result.length > 2700000 && quality > 0.3) {
+          quality -= 0.1;
+          result = canvas.toDataURL('image/jpeg', quality);
+        }
+
+        if (result.length > 2700000) {
+          throw new Error('Photo is too large.');
+        }
+
+        resolve(result);
+
+      } catch (error) {
+        reject(error);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Invalid image'));
+    };
+
+    img.src = url;
+
+  });
+
+}
+
+async function uploadPhotos() {
+
+  const name = document.getElementById('name').value.trim();
+  const event = document.getElementById('event').value;
+
+  if (!name) {
+    statusBox.textContent = 'Please enter your name.';
+    return;
+  }
+
+  if (processing.some(Boolean) || photos.some(p => !p)) {
+    statusBox.textContent = 'Please prepare all three photos.';
+    return;
+  }
+
+  uploadBtn.disabled = true;
+  uploadBtn.textContent = 'Uploading...';
+
+  document.querySelectorAll('input, select').forEach(el => {
+    el.disabled = true;
+  });
+
+  statusBox.textContent =
+    'Uploading your memories. Please keep this page open.';
+
+  progressBar.style.width = '65%';
+
+  try {
+
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      credentials: 'omit',
+      redirect: 'follow',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        name: name,
+        event: event,
+        photos: photos
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || 'Upload failed.');
+    }
+
+    progressBar.style.width = '100%';
+
+    statusBox.textContent =
+      'Thank you, ' + name +
+      '! Your three photos have been successfully uploaded.';
+
+    uploadBtn.textContent = '✓ Memories Uploaded';
+
+    setTimeout(() => {
+
+      photos.fill(null);
+
+      for (let i = 0; i < 3; i++) {
+        const preview = document.getElementById('preview' + i);
+        preview.hidden = true;
+        preview.removeAttribute('src');
+
+        document.getElementById('retake' + i).hidden = true;
+      }
+
+      document.querySelectorAll('input, select').forEach(el => {
+        el.disabled = false;
+      });
+
+      progressBar.style.width = '0%';
+      uploadBtn.disabled = false;
+      uploadBtn.textContent = 'Upload More Memories';
+
+    }, 3500);
+
+  } catch (error) {
+
+    statusBox.textContent =
+      'Unable to confirm the upload. Please check with the wedding organizer before retrying.';
+
+    progressBar.style.width = '0%';
+
+    document.querySelectorAll('input, select').forEach(el => {
+      el.disabled = false;
+    });
+
+    uploadBtn.disabled = false;
+    uploadBtn.textContent = 'Try Again';
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
