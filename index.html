@@ -598,6 +598,28 @@ window.addEventListener('pageshow', positionWeddingPage);
   overflow-wrap: break-word;
 }
 </style>
+<style>
+
+.gallery-disclosure summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;color:#4a0a18;width:max-content;max-width:100%;margin:auto;padding:12px 24px;border-radius:16px}
+.gallery-disclosure summary::-webkit-details-marker{display:none}.gallery-disclosure summary:focus-visible{outline:2px solid #a6725e;outline-offset:4px}
+.gallery-icon{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:#4a0a18;color:#dfbba0;border:2px solid #c99b86;box-shadow:0 10px 25px #4a0a1825}
+.gallery-disclosure summary strong{font-family:'Cormorant Garamond',serif;font-size:1.9rem;line-height:1.2}.gallery-disclosure summary span:not(.gallery-icon){font-size:.85rem;color:#76545a}
+.gallery-disclosure:not([open]) .gallery-shut-label,.gallery-disclosure[open] .gallery-open-label{display:none}
+#gallery{padding:55px 20px}
+
+#gallery{background:linear-gradient(145deg,#fffaf5,#f3e1d8);scroll-margin-top:85px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:35px;align-items:center} .gallery-tile:nth-child(2),.gallery-tile:nth-child(3),.gallery-tile:nth-child(4),.gallery-tile:nth-child(5){aspect-ratio:3/2}
+.gallery-tile{border:1px solid #c99b86;background:#fffaf5;padding:6px;border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:0 12px 30px #4a0a1818;aspect-ratio:4/5;position:relative}
+.gallery-tile img{width:100%;height:100%;object-fit:contain;border-radius:7px;transition:transform .35s}
+.gallery-tile:hover img{filter:brightness(.96)}
+.gallery-tile span{display:grid;place-items:center;height:100%;color:#a6725e;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.gallery-tile[disabled]{cursor:default}
+#gallery-view{margin:auto;max-width:94vw;max-height:94vh;background:#28040e;border:1px solid #c99b86;padding:12px;color:white;border-radius:12px}
+#gallery-view::backdrop{background:#16050de8}#gallery-view img{display:block;max-width:85vw;max-height:78vh;object-fit:contain;margin:auto}
+#gallery-view button{display:block;margin:0 0 10px auto;background:#4a0a18;color:white;border:1px solid #c99b86;border-radius:20px;padding:8px 16px;cursor:pointer}
+@media(max-width:700px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.gallery-tile img{transition:none}}
+</style>
 </head>
 <body>
 <div id="loader" class="wedding-opening" role="status" aria-label="Opening wedding invitation">
@@ -625,7 +647,7 @@ window.addEventListener('pageshow', positionWeddingPage);
 
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks">MENU</button>
 <div class="links" id="navLinks">
-<a href="#home">Home</a><a href="#invitation">Invitation</a><a href="#venue">Venues</a><a href="#entourage">Entourage</a><a href="#details">Details</a><a href="#rsvp">RSVP</a>
+<a href="#home">Home</a><a href="#invitation">Invitation</a><a href="#gallery">Gallery</a><a href="#venue">Venues</a><a href="#entourage">Entourage</a><a href="#details">Details</a><a href="#rsvp">RSVP</a>
 </div>
 </nav>
 <header class="hero" id="home">
@@ -670,6 +692,18 @@ window.addEventListener('pageshow', positionWeddingPage);
 </div>
 </div>
 </section>
+<section id="gallery"><div class="wrap reveal">
+
+<details class="gallery-disclosure"><summary aria-label="View photo gallery"><span class="gallery-icon" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="16" height="16" rx="2"/><path d="M3 7v13a1 1 0 0 0 1 1h13M5 15l5-5 4 4 2-2 5 5"/><circle cx="16" cy="8" r="1.5"/></svg></span><strong>Photo Gallery</strong><span class="gallery-open-label">Tap to view photos</span><span class="gallery-shut-label">Tap to hide photos</span></summary><div class="gallery-grid" id="gallery-grid"></div></details></div></section>
+<dialog id="gallery-view" aria-label="Gallery photo viewer"><button type="button" id="gallery-close">Close ✕</button><img alt="Enlarged gallery photo"></dialog>
+<script>
+(function(){
+ const photos = ['gallery-1.webp','gallery-2.webp','gallery-3.webp','gallery-4.webp','gallery-5.webp','gallery-6.webp'];
+ const grid=document.getElementById('gallery-grid'), viewer=document.getElementById('gallery-view');
+ photos.forEach((file,i)=>{const tile=document.createElement('button');tile.type='button';tile.className='gallery-tile';tile.disabled=true;const placeholder=document.createElement('span');placeholder.textContent='Photo '+(i+1)+' · Coming soon';tile.append(placeholder);grid.append(tile);const img=new Image();img.alt='Gallery photo '+(i+1);img.onload=()=>{tile.replaceChildren(img);tile.disabled=false;};img.src='./'+file;tile.addEventListener('click',()=>{viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt;viewer.showModal();});});
+ document.getElementById('gallery-close').addEventListener('click',()=>viewer.close());viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
+})();
+</script>
 <section class="venues" id="venue">
 <div class="wrap reveal">
 <div class="script-sub">Where and When</div>
@@ -783,7 +817,7 @@ window.addEventListener('pageshow', positionWeddingPage);
 
     <details class="sponsor-accordion">
       <summary><span><small>Principal Sponsors</small><strong>Mga Ninong at Ninang</strong><em id="sponsorCount">Tap to view names</em></span><span class="sponsor-chevron" aria-hidden="true">⌄</span></summary>
-      <div class="sponsor-content"><p>We are grateful for the wisdom and guidance of our principal sponsors.</p><ol class="sponsors-list" id="sponsorList"><li>PMAJ. Edgar Allan G. Serquina &amp; Mrs. Angeli M. Serquina</li><li>Sgt. Brando Andaya &amp; Mrs. Raquel Andaya</li><li>Mr. Edwin S. Ferrer &amp; Mrs. Genalyn N. Ferrer</li><li>Mr. Ildefonso Andaya &amp; Mrs. Mary Andaya</li><li>Mr. Mario C. Javier &amp; Mrs. Evelyn T. Javier</li><li>Mr. Cleofe Nebriaga &amp; Mrs. Joan Nebriaga</li><li>Mr. Danilo Asuncion &amp; Mrs. Catalina G. Asuncion</li><li>Mr. Geoffrey Jhun Cabreros &amp; Mrs. Janine Joy Cabreros</li><li>Mr. Jose Escano &amp; Dr. Editha S. Escano</li><li>Mr. Josephino Alvarez &amp; Mrs. Remely Alvarez</li><li>Mr. Florentino Tangca JR &amp; Mrs. Maricar Bauman</li><li>Mr. Carmelito Comcom &amp; Mrs. Glenda Comcom</li><li>Mr. Wilfred C. Reyes &amp; Mrs. Mary Jane B. Reyes</li><li>Mr. Rizal Silaya &amp; Mrs. Anabelle F. Silaya</li><li>Mr. Wilfredo Agbuya &amp; Mrs. Gloria Agbuya</li><li>Mrs. Nemia M. Galsim &amp; Mrs. Teresita Antonio</li><li>Mr. Francisco Gacutan &amp; Mrs. Yolly Gacutan</li><li>Mr. Rodolfo Capudoy &amp; Mrs. Rosario Hernandez</li><li>Mr. Genaro Daguro &amp; Mrs. Marilou Daguro</li><li>Mr. Melchor Gagnao &amp; Mrs. Marietta F. Gagnao</li><li>Mr. Ronald Dinglasan &amp; Mrs. Jannet Dinglasan</li><li>Mr. Francis Ferrer &amp; Mrs. Marilou N. Ferrer</li><li>Mrs. Maria Theresa Mendoza &amp; Mrs. Marlyn Mendoza Totaan</li><li>Mrs. Milagros M. Gacutan &amp; Mrs. Jakilyn Gan</li><li>Mr. Rico N. Villanda &amp; Mrs. Ruby Lyn M. Villanda</li><li>Mrs. Sherryl Lagmay</li><li>Mr. Ernani Costales &amp; Mrs. Marilyn G. Costales</li><li>Mr. Randy Salva &amp; Mrs. Jennifer Salva</li><li>Mr. Rodolfo Villanda &amp; Mrs. Josie F. Villanda</li><li>Mr. Jamel Salva &amp; Mrs. Cristina Salva</li><li>Mrs. Analyn Abarro &amp; Mr. Richard Serquina</li><li>Mr. Joey Agurin &amp; Mrs. Aldrina Agurin</li><li>Mr. Mark Rodrigo A. Erni &amp; Mrs. Maria Xusia N. Erni</li></ol></div>
+      <div class="sponsor-content"><p>We are grateful for the wisdom and guidance of our principal sponsors.</p><ol class="sponsors-list" id="sponsorList"><li>PMAJ. Edgar Allan G. Serquina &amp; Mrs. Angeli M. Serquina</li><li>Sgt. Brando Andaya &amp; Mrs. Raquel Andaya</li><li>Mr. Edwin S. Ferrer &amp; Mrs. Genalyn N. Ferrer</li><li>Mr. Ildefonso Andaya &amp; Mrs. Mary Andaya</li><li>Mr. Mario C. Javier &amp; Mrs. Evelyn T. Javier</li><li>Mr. Cleofe Nebriaga &amp; Mrs. Joan Nebriaga</li><li>Mr. Joey Agurin &amp; Mrs. Aldrina Agurin</li><li>Mr. Danilo Asuncion &amp; Mrs. Catalina G. Asuncion</li><li>Mr. Geoffrey Jhun Cabreros &amp; Mrs. Janine Joy Cabreros</li><li>Mr. Jose Escano &amp; Dr. Editha S. Escano</li><li>Mr. Mark Rodrigo A. Erni &amp; Mrs. Maria Xusia N. Erni</li><li>Mr. Josephino Alvarez &amp; Mrs. Remely Alvarez</li><li>Mr. Florentino Tangca JR &amp; Mrs. Maricar Bauman</li><li>Mr. Carmelito Comcom &amp; Mrs. Glenda Comcom</li><li>Mr. Rodolfo Villanda &amp; Mrs. Josie F. Villanda</li><li>Mr. Wilfred C. Reyes &amp; Mrs. Mary Jane B. Reyes</li><li>Mr. Rizal Silaya &amp; Mrs. Anabelle F. Silaya</li><li>Mr. Wilfredo Agbuya &amp; Mrs. Gloria Agbuya</li><li>Mrs. Nemia M. Galsim &amp; Mrs. Teresita Antonio</li><li>Mr. Francisco Gacutan &amp; Mrs. Yolly Gacutan</li><li>Mr. Rodolfo Capudoy &amp; Mrs. Rosario Hernandez</li><li>Mr. Genaro Daguro &amp; Mrs. Marilou Daguro</li><li>Mr. Melchor Gagnao &amp; Mrs. Marietta F. Gagnao</li><li>Mr. Ronald Dinglasan &amp; Mrs. Jannet Dinglasan</li><li>Mr. Francis Ferrer &amp; Mrs. Marilou N. Ferrer</li><li>Mrs. Maria Theresa Mendoza &amp; Mrs. Marlyn Mendoza Totaan</li><li>Mrs. Milagros M. Gacutan &amp; Mrs. Jakilyn Gan</li><li>Mr. Rico N. Villanda &amp; Mrs. Ruby Lyn M. Villanda</li><li>Mrs. Sherryl Lagmay</li><li>Mr. Ernani Costales &amp; Mrs. Marilyn G. Costales</li><li>Mr. Randy Salva &amp; Mrs. Jennifer Salva</li><li>Mr. Jamel Salva &amp; Mrs. Cristina Salva</li><li>Mrs. Analyn Abarro &amp; Mr. Richard Serquina</li></ol></div>
     </details>
 
     <div class="ent-grid ent-upgraded-grid">
@@ -857,12 +891,15 @@ const sponsorNames = [
   "Mr. Ildefonso Andaya & Mrs. Mary Andaya",
   "Mr. Mario C. Javier & Mrs. Evelyn T. Javier",
   "Mr. Cleofe Nebriaga & Mrs. Joan Nebriaga",
+  "Mr. Joey Agurin & Mrs. Aldrina Agurin",
   "Mr. Danilo Asuncion & Mrs. Catalina G. Asuncion",
   "Mr. Geoffrey Jhun Cabreros & Mrs. Janine Joy Cabreros",
   "Mr. Jose Escano & Dr. Editha S. Escano",
+  "Mr. Mark Rodrigo A. Erni & Mrs. Maria Xusia N. Erni",
   "Mr. Josephino Alvarez & Mrs. Remely Alvarez",
   "Mr. Florentino Tangca JR & Mrs. Maricar Bauman",
   "Mr. Carmelito Comcom & Mrs. Glenda Comcom",
+  "Mr. Rodolfo Villanda & Mrs. Josie F. Villanda",
   "Mr. Wilfred C. Reyes & Mrs. Mary Jane B. Reyes",
   "Mr. Rizal Silaya & Mrs. Anabelle F. Silaya",
   "Mr. Wilfredo Agbuya & Mrs. Gloria Agbuya",
@@ -879,11 +916,8 @@ const sponsorNames = [
   "Mrs. Sherryl Lagmay",
   "Mr. Ernani Costales & Mrs. Marilyn G. Costales",
   "Mr. Randy Salva & Mrs. Jennifer Salva",
-  "Mr. Rodolfo Villanda & Mrs. Josie F. Villanda",
   "Mr. Jamel Salva & Mrs. Cristina Salva",
-  "Mrs. Analyn Abarro & Mr. Richard Serquina",
-  "Mr. Joey Agurin & Mrs. Aldrina Agurin",
-  "Mr. Mark Rodrigo A. Erni & Mrs. Maria Xusia N. Erni"
+  "Mrs. Analyn Abarro & Mr. Richard Serquina"
 ];
 
 document.getElementById('sponsorCount').textContent = `${sponsorNames.length} sponsor entries · Tap to view names`;
