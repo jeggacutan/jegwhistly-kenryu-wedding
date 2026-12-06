@@ -698,7 +698,7 @@ window.addEventListener('pageshow', positionWeddingPage);
 <dialog id="gallery-view" aria-label="Gallery photo viewer"><button type="button" id="gallery-close">Close ✕</button><img alt="Enlarged gallery photo"></dialog>
 <script>
 (function(){
- const photos = ['gallery-1.webp','gallery-2.webp','gallery-3.webp','gallery-4.webp','gallery-5.webp','gallery-6.webp'];
+ const photos = ['back 6.jpg','back 5.jpg','back 4 rings.jpg','back 3.jpg','back 2 w keistly.jpg','back 1.jpg'];
  const grid=document.getElementById('gallery-grid'), viewer=document.getElementById('gallery-view');
  photos.forEach((file,i)=>{const tile=document.createElement('button');tile.type='button';tile.className='gallery-tile';tile.disabled=true;const placeholder=document.createElement('span');placeholder.textContent='Photo '+(i+1)+' · Coming soon';tile.append(placeholder);grid.append(tile);const img=new Image();img.alt='Gallery photo '+(i+1);img.onload=()=>{tile.replaceChildren(img);tile.disabled=false;};img.src='./'+file;tile.addEventListener('click',()=>{viewer.querySelector('img').src=img.src;viewer.querySelector('img').alt=img.alt;viewer.showModal();});});
  document.getElementById('gallery-close').addEventListener('click',()=>viewer.close());viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
