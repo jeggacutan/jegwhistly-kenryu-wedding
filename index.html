@@ -657,15 +657,6 @@ footer::after{content:'✦';position:absolute;top:24px;left:50%;transform:transl
 #venue .qr-card a { position:relative; z-index:2; pointer-events:auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; touch-action:manipulation; }
 </style>
 <style>#venue .qr-card a.venue-qr-link{display:block;width:min(240px,100%);padding:0;margin:0 auto;background:white;border-radius:0;position:relative;z-index:3} #venue .qr-card a.venue-qr-link img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0;outline:0;box-shadow:none;image-rendering:pixelated}</style>
-<style>
-#capture-our-love{background:var(--royal-weave),radial-gradient(ellipse at center,#fffdf8,#f1ded5);padding:48px 20px;text-align:center;color:#4a0a18}
-#capture-our-love>.wrap{position:relative;isolation:isolate;border:1px solid #bd9676;outline:1px solid #bd967655;outline-offset:5px;padding:36px 16px;background:#fffaf5bb;box-shadow:0 12px 40px #4a0a1810}
-#capture-our-love>.wrap::before,#capture-our-love>.wrap::after{content:'';position:absolute;width:clamp(70px,15vw,150px);aspect-ratio:1;pointer-events:none;z-index:-1;background:var(--royal-corner) center/contain no-repeat}
-#capture-our-love>.wrap::before{top:4px;left:4px}#capture-our-love>.wrap::after{bottom:4px;right:4px;transform:rotate(180deg)}
-#capture-our-love a.capture-link{display:inline-flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:#4a0a18;position:relative;z-index:2;padding:12px;touch-action:manipulation}
-#capture-our-love .gallery-icon{border:3px double #e2c5a0;outline:1px solid #b58b65;outline-offset:5px}
-#capture-our-love h2{font-family:'Cormorant Garamond',serif;font-size:2rem;margin:0}#capture-our-love p{max-width:440px;margin:10px auto;line-height:1.6;color:#76545a}#capture-our-love .capture-cta{background:#4a0a18;color:#fff8ef;border:1px solid #c99b86;border-radius:30px;padding:12px 24px;font-size:.85rem}
-</style>
 </head>
 <body>
 <div id="loader" class="wedding-opening" role="status" aria-label="Opening wedding invitation">
@@ -770,7 +761,6 @@ footer::after{content:'✦';position:absolute;top:24px;left:50%;transform:transl
  display.addEventListener('touchcancel',()=>{start=null;});
 })();
 </script>
-<section id="capture-our-love"><div class="wrap reveal"><div aria-hidden="true" style="color:#b58b65;margin-bottom:12px">──── ✦ ────</div><a class="capture-link" href="photos.html"><span class="gallery-icon" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg></span><h2>Capture Our Love</h2><p>Be part of our beautiful memories! During our Pre-Wedding Dance Party, Wedding Ceremony, and Wedding Reception, we invite you to capture and upload three of your favorite moments.</p><p><strong>Kindly use this feature during the events only, and follow any photography restrictions during the ceremony.</strong></p><p><em>Three photos. Precious moments. Memories to cherish forever.</em></p><span class="capture-cta">Take &amp; Upload Photos</span></a><div aria-hidden="true" style="color:#b58b65;margin-top:12px">──── ✦ ────</div></div></section>
 <section class="venues" id="venue">
 <div class="wrap reveal">
 <div class="script-sub">Where and When</div>
