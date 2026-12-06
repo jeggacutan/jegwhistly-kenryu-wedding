@@ -111,12 +111,34 @@
       justify-content: center;
     }
 
+    /* CLICKABLE PHOTO STYLING */
+
+    .photo a {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
     .photo img {
       display: block;
-      max-width: 100%;
+      width: 100%;
       height: auto;
       object-fit: contain;
       border-radius: 8px;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+
+    @media (hover: hover) {
+      .photo a:hover img {
+        transform: scale(1.02);
+      }
+    }
+
+    .photo a:focus-visible {
+      outline: 3px solid var(--burgundy);
+      outline-offset: 3px;
     }
 
     .info {
@@ -149,6 +171,8 @@
       font-size: 12px;
     }
 
+    /* MOBILE RESPONSIVE DESIGN */
+
     @media (max-width: 680px) {
       .gallery {
         grid-template-columns: 1fr;
@@ -160,6 +184,16 @@
 
       main {
         padding: 28px 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo img {
+        transition: none;
+      }
+
+      .photo a:hover img {
+        transform: none;
       }
     }
   </style>
@@ -185,6 +219,7 @@
   </header>
 
   <main>
+
     <p class="intro">
       We would love to celebrate with you in elegant modern
       classic Filipino attire. Please use the photo guides
@@ -192,88 +227,152 @@
       our special day!
     </p>
 
-    
+    <div class="gallery">
 
-<div class="gallery">
+      <!-- TOP LEFT: NINONG & NINANG OUTFIT INSPIRATION -->
 
-  <!-- TOP LEFT: ORIGINAL BOTTOM LEFT PHOTO -->
-  <article class="photo-card">
-    <div class="photo">
-      <img src="sponsor-outfit-inspiration.jpg"
-           alt="Ninong & Ninang Outfit Inspiration"
-           loading="lazy">
-    </div>
-    <div class="info">
-      <h2>Ninong & Ninang Outfit Inspiration</h2>
-      <p>
-        Modern Filipiniana and Barong Tagalog looks for our principal sponsors.
-      </p>
-      <a href="sponsor-outfit-inspiration.jpg"
-         target="_blank" rel="noopener">
-        View full-size photo ↗
-      </a>
-    </div>
-  </article>
+      <article class="photo-card">
 
-  <!-- TOP RIGHT: ORIGINAL BOTTOM RIGHT PHOTO -->
-  <article class="photo-card">
-    <div class="photo">
-      <img src="sponsor-dress-code.jpg"
-           alt="Ninong & Ninang Attire Guide"
-           loading="lazy">
-    </div>
-    <div class="info">
-      <h2>Ninong & Ninang Attire Guide</h2>
-      <p>
-        Modern classic Filipiniana in pastel colors; Barong Tagalog with dark grey pants.
-      </p>
-      <a href="sponsor-dress-code.jpg"
-         target="_blank" rel="noopener">
-        View full-size photo ↗
-      </a>
-    </div>
-  </article>
+        <div class="photo">
+          <a href="sponsor-outfit-inspiration.jpg"
+             target="_blank"
+             rel="noopener">
 
-  <!-- BOTTOM LEFT: ORIGINAL TOP LEFT PHOTO -->
-  <article class="photo-card">
-    <div class="photo">
-      <img src="guest-outfit-inspiration.jpg"
-           alt="Guest Outfit Inspiration"
-           loading="lazy">
-    </div>
-    <div class="info">
-      <h2>Guest Outfit Inspiration</h2>
-      <p>
-        Pastel Filipiniana dresses and Barong Tagalog with dark grey trousers.
-      </p>
-      <a href="guest-outfit-inspiration.jpg"
-         target="_blank" rel="noopener">
-        View full-size photo ↗
-      </a>
-    </div>
-  </article>
+            <img src="sponsor-outfit-inspiration.jpg"
+                 alt="Ninong &amp; Ninang Outfit Inspiration"
+                 loading="lazy">
 
-  <!-- BOTTOM RIGHT: ORIGINAL TOP RIGHT PHOTO -->
-  <article class="photo-card">
-    <div class="photo">
-      <img src="guest-dress-code.jpg"
-           alt="Guest Attire Guide"
-           loading="lazy">
-    </div>
-    <div class="info">
-      <h2>Guest Attire Guide</h2>
-      <p>
-        Modern classic Filipiniana in tropical pastel colors; Barong Tagalog with black pants.
-      </p>
-      <a href="guest-dress-code.jpg"
-         target="_blank" rel="noopener">
-        View full-size photo ↗
-      </a>
-    </div>
-  </article>
+          </a>
+        </div>
 
-</div>
+        <div class="info">
 
+          <h2>Ninong &amp; Ninang Outfit Inspiration</h2>
+
+          <p>
+            Modern Filipiniana and Barong Tagalog looks
+            for our principal sponsors.
+          </p>
+
+          <a href="sponsor-outfit-inspiration.jpg"
+             target="_blank"
+             rel="noopener">
+            View full-size photo ↗
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- TOP RIGHT: NINONG & NINANG ATTIRE GUIDE -->
+
+      <article class="photo-card">
+
+        <div class="photo">
+          <a href="sponsor-dress-code.jpg"
+             target="_blank"
+             rel="noopener">
+
+            <img src="sponsor-dress-code.jpg"
+                 alt="Ninong &amp; Ninang Attire Guide"
+                 loading="lazy">
+
+          </a>
+        </div>
+
+        <div class="info">
+
+          <h2>Ninong &amp; Ninang Attire Guide</h2>
+
+          <p>
+            Modern classic Filipiniana in pastel colors;
+            Barong Tagalog with dark grey pants.
+          </p>
+
+          <a href="sponsor-dress-code.jpg"
+             target="_blank"
+             rel="noopener">
+            View full-size photo ↗
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- BOTTOM LEFT: GUEST OUTFIT INSPIRATION -->
+
+      <article class="photo-card">
+
+        <div class="photo">
+          <a href="guest-outfit-inspiration.jpg"
+             target="_blank"
+             rel="noopener">
+
+            <img src="guest-outfit-inspiration.jpg"
+                 alt="Guest Outfit Inspiration"
+                 loading="lazy">
+
+          </a>
+        </div>
+
+        <div class="info">
+
+          <h2>Guest Outfit Inspiration</h2>
+
+          <p>
+            Pastel Filipiniana dresses and Barong Tagalog
+            with dark grey trousers.
+          </p>
+
+          <a href="guest-outfit-inspiration.jpg"
+             target="_blank"
+             rel="noopener">
+            View full-size photo ↗
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- BOTTOM RIGHT: GUEST ATTIRE GUIDE -->
+
+      <article class="photo-card">
+
+        <div class="photo">
+          <a href="guest-dress-code.jpg"
+             target="_blank"
+             rel="noopener">
+
+            <img src="guest-dress-code.jpg"
+                 alt="Guest Attire Guide"
+                 loading="lazy">
+
+          </a>
+        </div>
+
+        <div class="info">
+
+          <h2>Guest Attire Guide</h2>
+
+          <p>
+            Modern classic Filipiniana in tropical pastel colors;
+            Barong Tagalog with black pants.
+          </p>
+
+          <a href="guest-dress-code.jpg"
+             target="_blank"
+             rel="noopener">
+            View full-size photo ↗
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
 
   </main>
 
