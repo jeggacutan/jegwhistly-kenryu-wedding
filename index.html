@@ -653,6 +653,9 @@ window.addEventListener('pageshow', positionWeddingPage);
 footer::after{content:'✦';position:absolute;top:24px;left:50%;transform:translateX(-50%);color:#e2c5a0;pointer-events:none;}
 @media(max-width:600px){#invitation,#venue,#details,#rsvp{padding:48px 15px;}#invitation>.wrap,#venue>.wrap,#details>.wrap,#rsvp>.wrap{padding:32px 10px;}#invitation>.wrap::before,#invitation>.wrap::after,#venue>.wrap::before,#venue>.wrap::after,#details>.wrap::before,#details>.wrap::after,#rsvp>.wrap::before,#rsvp>.wrap::after{opacity:.65;}}
 </style>
+<style>
+#venue .qr-card a { position:relative; z-index:2; pointer-events:auto; min-height:44px; display:inline-flex; align-items:center; justify-content:center; touch-action:manipulation; }
+</style>
 </head>
 <body>
 <div id="loader" class="wedding-opening" role="status" aria-label="Opening wedding invitation">
@@ -831,7 +834,7 @@ footer::after{content:'✦';position:absolute;top:24px;left:50%;transform:transl
   >
 
   <a
-    href="https://www.google.com/maps/place/MJ+DiamondKey+Commercial+Building/@15.8490061,120.5337485,17z"
+    href="https://www.google.com/maps/search/?api=1&amp;query=15.8490061%2C120.5337485"
     target="_blank"
     rel="noopener noreferrer">
     Open in Google Maps ↗
