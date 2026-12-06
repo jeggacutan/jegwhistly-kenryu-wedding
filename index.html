@@ -639,6 +639,20 @@ window.addEventListener('pageshow', positionWeddingPage);
 #gallery-view::before{top:6px;left:6px}#gallery-view::after{bottom:6px;right:6px;transform:rotate(180deg)}
 #gallery-view > *{position:relative;z-index:1}#gallery-view::backdrop{background:#4a0a18b8}#gallery-counter{color:#4a0a18}#gallery-view .gallery-stage img{border-radius:6px}#gallery .gallery-grid{position:relative;padding:12px 0 0;}
 </style>
+
+<style id="royal-invitation-finishes">
+:root{--royal-corner:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%20fill%3D%22none%22%20stroke%3D%22%23b58b65%22%20stroke-width%3D%221.3%22%3E%3Cpath%20d%3D%22M8%20168V8h160M16%20130Q20%2035%20130%2016M16%20100Q45%2055%20100%2016M20%2065Q40%2030%2065%2020%22%2F%3E%3Cg%20fill%3D%22%23b58b65%22%20fill-opacity%3D%22.18%22%3E%3Cpath%20d%3D%22M28%20100Q4%2072%2027%2056Q48%2076%2028%20100ZM49%2065Q38%2035%2066%2029Q76%2054%2049%2065ZM82%2036Q82%2010%20111%2015Q105%2037%2082%2036ZM36%2083Q67%2065%2076%2087Q54%20105%2036%2083ZM64%2049Q94%2040%2098%2062Q77%2072%2064%2049Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2825%2025%29%22%3E%3Cpath%20d%3D%22M0%200C-25%20-12%20-9%20-28%200%20-9C9%20-28%2025%20-12%209%200C28%209%2012%2025%200%209C-12%2025%20-28%209%20-9%200Z%22%20fill%3D%22%238b3348%22%20fill-opacity%3D%22.25%22%2F%3E%3Ccircle%20r%3D%224%22%20fill%3D%22%23b58b65%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M8%20150l5%205-5%205-5-5zM150%208l5%205%205-5-5-5z%22%2F%3E%3C%2Fsvg%3E");--royal-weave:repeating-linear-gradient(45deg,transparent 0 13px,#b58b650b 13px 14px,transparent 14px 28px),repeating-linear-gradient(-45deg,transparent 0 13px,#b58b650b 13px 14px,transparent 14px 28px);}
+#invitation,#venue,#details,#rsvp{position:relative;isolation:isolate;background:var(--royal-weave),radial-gradient(ellipse at center,#fffdf8 25%,#f1ded5) !important;}
+#invitation>.wrap,#venue>.wrap,#details>.wrap,#rsvp>.wrap{position:relative;isolation:isolate;border:1px solid #bd9676;outline:1px solid #bd967655;outline-offset:5px;border-radius:4px;padding:clamp(28px,5vw,58px) clamp(12px,3vw,36px);background:radial-gradient(ellipse at center,#fffaf5ee,#fff5e9a0);box-shadow:0 12px 40px #4a0a1810;}
+#invitation>.wrap::before,#invitation>.wrap::after,#venue>.wrap::before,#venue>.wrap::after,#details>.wrap::before,#details>.wrap::after,#rsvp>.wrap::before,#rsvp>.wrap::after{content:'';position:absolute;width:clamp(70px,15vw,150px);aspect-ratio:1;pointer-events:none;z-index:-1;background:var(--royal-corner) center/contain no-repeat;}
+#invitation>.wrap::before,#venue>.wrap::before,#details>.wrap::before,#rsvp>.wrap::before{top:4px;left:4px;}
+#invitation>.wrap::after,#venue>.wrap::after,#details>.wrap::after,#rsvp>.wrap::after{bottom:4px;right:4px;transform:rotate(180deg);}
+#invitation .parchment,#details .p-box,#rsvp .rsvp-box,#venue .venue-card .body{background:radial-gradient(ellipse at top left,#f5e5d4 0%,transparent 40%),linear-gradient(145deg,#fffdf8,#fff8ef);}
+#invitation .parchment,#details .p-box,#rsvp .rsvp-box{box-shadow:0 16px 40px #4a0a1810,inset 0 0 0 5px #fffaf5,inset 0 0 0 6px #bd967644;}
+#entourage,footer{background:repeating-linear-gradient(45deg,transparent 0 17px,#e2c5a009 17px 18px,transparent 18px 34px),repeating-linear-gradient(-45deg,transparent 0 17px,#e2c5a009 17px 18px,transparent 18px 34px),radial-gradient(ellipse at top,#651223,#28040e 80%);}
+footer::after{content:'✦';position:absolute;top:24px;left:50%;transform:translateX(-50%);color:#e2c5a0;pointer-events:none;}
+@media(max-width:600px){#invitation,#venue,#details,#rsvp{padding:48px 15px;}#invitation>.wrap,#venue>.wrap,#details>.wrap,#rsvp>.wrap{padding:32px 10px;}#invitation>.wrap::before,#invitation>.wrap::after,#venue>.wrap::before,#venue>.wrap::after,#details>.wrap::before,#details>.wrap::after,#rsvp>.wrap::before,#rsvp>.wrap::after{opacity:.65;}}
+</style>
 </head>
 <body>
 <div id="loader" class="wedding-opening" role="status" aria-label="Opening wedding invitation">
